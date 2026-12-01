@@ -16,6 +16,7 @@ internal sealed partial class JsonAwlSettingsStore(AwlPaths paths, ILogger<JsonA
         WriteIndented = true,
         Converters =
         {
+            new JsonStringEnumConverter<ThemePreference>(allowIntegerValues: false),
             new JsonStringEnumConverter<TerminalPreference>(allowIntegerValues: false),
             new JsonStringEnumConverter<SetupStepStatus>(allowIntegerValues: false),
         },
@@ -119,7 +120,7 @@ internal sealed partial class JsonAwlSettingsStore(AwlPaths paths, ILogger<JsonA
     }
 
     private static bool IsValid(AwlSettings settings) =>
-        settings.RetentionDays > 0 && Enum.IsDefined(settings.TerminalPreference)
+        settings.RetentionDays > 0 && Enum.IsDefined(settings.TerminalPreference) && Enum.IsDefined(settings.Theme)
         && settings.SetupSteps is not null
         && settings.SetupSteps.All(step => !string.IsNullOrWhiteSpace(step.Key) && Enum.IsDefined(step.Value));
 

@@ -107,8 +107,15 @@
   <data name="NeverOpened" xml:space="preserve"><value>Henüz açılmadı</value></data>
   <data name="EmptySessions" xml:space="preserve"><value>Henüz oturum yok. Başlamak için “Yeni oturum”a tıklayın.</value></data>
   <data name="NoSelection" xml:space="preserve"><value>Soldaki listeden bir oturum seçin.</value></data>
-  <data name="ToolsPlaceholder" xml:space="preserve"><value>Araçlar burada listelenecek.</value></data>
+  <data name="ToolCatalog" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="PdfBrenntDescription" xml:space="preserve"><value>PDF dosyalarını birleştirin, ayırın veya UDF belgelerini PDF’ye dönüştürün.</value></data>
+  <data name="OpenInBrowser" xml:space="preserve"><value>Tarayıcıda aç</value></data>
+  <data name="OpenInApplication" xml:space="preserve"><value>AWL içinde aç</value></data>
+  <data name="WebToolOpenFailed" xml:space="preserve"><value>Araç açılamadı. İnternet bağlantınızı kontrol edin veya tarayıcıda açmayı deneyin.</value></data>
   <data name="UncategorizedGroup" xml:space="preserve"><value>Kategorisiz</value></data>
+  <data name="SessionSearch" xml:space="preserve"><value>Başlık veya klasör ara</value></data>
+  <data name="IncludeArchived" xml:space="preserve"><value>Arşivdekileri dahil et</value></data>
+  <data name="NoSearchResults" xml:space="preserve"><value>Eşleşen oturum yok.</value></data>
   <data name="ArchiveGroup" xml:space="preserve"><value>Arşiv</value></data>
   <data name="State_Closed" xml:space="preserve"><value>Kapalı</value></data>
   <data name="State_Open" xml:space="preserve"><value>Açık</value></data>
@@ -192,5 +199,9 @@
   <data name="DocumentSkillsUnavailable" xml:space="preserve"><value>Claude belge eklentisi kurulamadı. Belge işlemlerine Python araçlarıyla devam edebilirsiniz.</value></data>
   <data name="EmbeddedTerminal" xml:space="preserve"><value>AWL içinde aç</value></data>
   <data name="OpenExternalButton" xml:space="preserve"><value>Ayrı pencerede aç</value></data>
+  <data name="ThemeLabel" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistem temasını kullan</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Açık</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Koyu</value></data>
   <data name="CloseTerminal" xml:space="preserve"><value>Terminali kapat</value></data>
 </root>

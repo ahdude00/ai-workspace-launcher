@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using Microsoft.Win32;
 using AWL.Core.Setup;
 using AWL.Core.Configuration;
 using AWL.Core.Shell;
@@ -22,6 +23,8 @@ public partial class App : Application
 {
     private static readonly TimeSpan ForwardTimeout = TimeSpan.FromSeconds(5);
 
+    private ThemePreference _theme;
+    private ResourceDictionary? _palette;
     private IHost? _host;
     private GlobalExceptionHandler? _exceptionHandler;
     private SingleInstanceLock? _instanceLock;
@@ -72,6 +75,8 @@ public partial class App : Application
             _host.Start();
             stopping = _host.Services.GetRequiredService<IHostApplicationLifetime>().ApplicationStopping;
             StringResources.AddTo(Resources);
+            ApplyTheme(_host.Services.GetRequiredService<IAwlSettingsStore>().Load().Theme);
+            SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
             var window = _host.Services.GetRequiredService<MainWindow>();
             MainWindow = window;
             MainWindow.Show();
@@ -103,9 +108,43 @@ public partial class App : Application
         }
     }
 
+    internal void ApplyTheme(ThemePreference preference)
+    {
+        _theme = preference;
+        bool dark = preference == ThemePreference.Dark ||
+            (preference == ThemePreference.System && Registry.GetValue(
+                @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+                "AppsUseLightTheme", 1) is 0);
+        var source = new Uri(dark ? "Resources/Dark.xaml" : "Resources/Light.xaml", UriKind.Relative);
+        if (_palette?.Source == source)
+        {
+            return;
+        }
+#pragma warning disable WPF0001 // WPF exposes application-wide Fluent control themes through ThemeMode.
+        ThemeMode = dark ? System.Windows.ThemeMode.Dark : System.Windows.ThemeMode.Light;
+#pragma warning restore WPF0001
+        var palette = new ResourceDictionary { Source = source };
+        Resources.MergedDictionaries.Add(palette);
+        if (_palette is not null)
+        {
+            Resources.MergedDictionaries.Remove(_palette);
+        }
+        _palette = palette;
+    }
+
+    private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e) =>
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (_theme == ThemePreference.System)
+            {
+                ApplyTheme(_theme);
+            }
+        });
+
     protected override void OnExit(ExitEventArgs e)
     {
         _host?.Services.GetService<IHostApplicationLifetime>()?.StopApplication();
+        SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
         _exceptionHandler?.Detach();
         _host?.Dispose();
         _instanceLock?.Dispose();
