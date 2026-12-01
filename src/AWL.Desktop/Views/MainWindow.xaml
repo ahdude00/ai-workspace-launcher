@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        xmlns:views="clr-namespace:AWL.Desktop.Views"
         xmlns:core="clr-namespace:AWL.Core.Sessions;assembly=AWL.Core"
         Title="{Binding Title}"
         Width="1100" Height="720"
@@ -279,9 +280,7 @@
         <Grid x:Name="TerminalPane" />
       </Grid>
 
-      <TextBlock Grid.Column="2" Text="{StaticResource T.ToolsPlaceholder}"
-                 HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Secondary}"
-                 Visibility="{Binding IsToolsPage, Converter={StaticResource Visible}}" />
+      <views:ToolsPage Grid.Column="2" Visibility="{Binding IsToolsPage, Converter={StaticResource Visible}}" />
     </Grid>
   </Grid>
 </Window>

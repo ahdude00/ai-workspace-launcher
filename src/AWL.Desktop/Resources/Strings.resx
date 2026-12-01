@@ -107,7 +107,11 @@
   <data name="NeverOpened" xml:space="preserve"><value>Henüz açılmadı</value></data>
   <data name="EmptySessions" xml:space="preserve"><value>Henüz oturum yok. Başlamak için “Yeni oturum”a tıklayın.</value></data>
   <data name="NoSelection" xml:space="preserve"><value>Soldaki listeden bir oturum seçin.</value></data>
-  <data name="ToolsPlaceholder" xml:space="preserve"><value>Araçlar burada listelenecek.</value></data>
+  <data name="ToolCatalog" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="PdfBrenntDescription" xml:space="preserve"><value>PDF dosyalarını birleştirin, ayırın veya UDF belgelerini PDF’ye dönüştürün.</value></data>
+  <data name="OpenInBrowser" xml:space="preserve"><value>Tarayıcıda aç</value></data>
+  <data name="OpenInApplication" xml:space="preserve"><value>AWL içinde aç</value></data>
+  <data name="WebToolOpenFailed" xml:space="preserve"><value>Araç açılamadı. İnternet bağlantınızı kontrol edin veya tarayıcıda açmayı deneyin.</value></data>
   <data name="UncategorizedGroup" xml:space="preserve"><value>Kategorisiz</value></data>
   <data name="SessionSearch" xml:space="preserve"><value>Başlık veya klasör ara</value></data>
   <data name="IncludeArchived" xml:space="preserve"><value>Arşivdekileri dahil et</value></data>
