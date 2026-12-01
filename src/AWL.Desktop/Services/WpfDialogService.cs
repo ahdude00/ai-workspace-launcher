@@ -78,6 +78,7 @@ internal sealed class WpfDialogService(IServiceProvider services) : IDialogServi
             window.Owner = owner;
         }
         window.ShowDialog();
+        ((App)Application.Current).ApplyTheme(services.GetRequiredService<AWL.Core.Configuration.IAwlSettingsStore>().Load().Theme);
     }
 
     // The active window (for example an open editor) owns new dialogs; otherwise the main window does.

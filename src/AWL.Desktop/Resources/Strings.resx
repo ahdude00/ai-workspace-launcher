@@ -195,5 +195,9 @@
   <data name="DocumentSkillsUnavailable" xml:space="preserve"><value>Claude belge eklentisi kurulamadı. Belge işlemlerine Python araçlarıyla devam edebilirsiniz.</value></data>
   <data name="EmbeddedTerminal" xml:space="preserve"><value>AWL içinde aç</value></data>
   <data name="OpenExternalButton" xml:space="preserve"><value>Ayrı pencerede aç</value></data>
+  <data name="ThemeLabel" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistem temasını kullan</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Açık</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Koyu</value></data>
   <data name="CloseTerminal" xml:space="preserve"><value>Terminali kapat</value></data>
 </root>

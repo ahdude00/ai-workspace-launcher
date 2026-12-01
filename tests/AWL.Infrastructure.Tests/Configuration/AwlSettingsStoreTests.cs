@@ -29,6 +29,7 @@ public sealed class AwlSettingsStoreTests : IDisposable
     {
         var settings = _store.Load();
         settings.RetentionDays.ShouldBe(3650);
+        settings.Theme.ShouldBe(ThemePreference.System);
         settings.TerminalPreference.ShouldBe(TerminalPreference.WindowsTerminal);
         settings.SetupSteps.ShouldBeEmpty();
         File.Exists(_paths.SettingsFile).ShouldBeFalse();
@@ -81,12 +82,14 @@ public sealed class AwlSettingsStoreTests : IDisposable
         _store.Save(new AwlSettings
         {
             RetentionDays = 90,
+            Theme = ThemePreference.Dark,
             TerminalPreference = TerminalPreference.WindowsConsole,
             SetupSteps = new Dictionary<string, SetupStepStatus> { ["python"] = SetupStepStatus.Completed },
         });
 
         var settings = _store.Load();
         settings.RetentionDays.ShouldBe(90);
+        settings.Theme.ShouldBe(ThemePreference.Dark);
         settings.TerminalPreference.ShouldBe(TerminalPreference.WindowsConsole);
         settings.SetupSteps["python"].ShouldBe(SetupStepStatus.Completed);
         Directory.GetFiles(_paths.RoamingDataDirectory).ShouldBe([_paths.SettingsFile]);

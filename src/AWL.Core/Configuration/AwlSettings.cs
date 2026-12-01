@@ -7,6 +7,13 @@ public enum TerminalPreference
     Embedded,
 }
 
+public enum ThemePreference
+{
+    System,
+    Light,
+    Dark,
+}
+
 public enum SetupStepStatus
 {
     Pending,
@@ -17,6 +24,8 @@ public enum SetupStepStatus
 /// <summary>AWL preferences and the last known state of each setup step.</summary>
 public sealed record AwlSettings
 {
+    public ThemePreference Theme { get; init; } = ThemePreference.System;
+
     public int RetentionDays { get; init; } = 3650;
 
     public TerminalPreference TerminalPreference { get; init; } = TerminalPreference.WindowsTerminal;
