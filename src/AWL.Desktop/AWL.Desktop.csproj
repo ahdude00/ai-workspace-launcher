@@ -26,6 +26,7 @@
 
   <!-- User-facing Turkish text lives only in Strings.resx (AYR-03) -->
   <ItemGroup>
+    <EmbeddedResource Include="Tools/catalog.json" LogicalName="AWL.Tools.Catalog" />
     <EmbeddedResource Update="Resources\Strings.resx">
       <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
       <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>

@@ -280,9 +280,7 @@
         <Grid x:Name="TerminalPane" />
       </Grid>
 
-      <TextBlock Grid.Column="2" Text="{StaticResource T.ToolsPlaceholder}"
-                 HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Secondary}"
-                 Visibility="{Binding IsToolsPage, Converter={StaticResource Visible}}" />
+      <ContentControl x:Name="ToolsHost" Grid.Column="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Visibility="{Binding IsToolsPage, Converter={StaticResource Visible}}" />
     </Grid>
   </Grid>
 </Window>

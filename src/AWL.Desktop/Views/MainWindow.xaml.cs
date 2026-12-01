@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Layout.Children.Add(Wizard);
+        ToolsHost.Content = new ToolsPage();
         _groupedSessions = (CollectionViewSource)Resources["GroupedSessions"];
         _groupedSessions.Filter += (_, e) => e.Accepted =
             e.Item is SessionItemViewModel item && viewModel.MatchesFilter(item);
