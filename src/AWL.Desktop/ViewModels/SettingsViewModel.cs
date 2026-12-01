@@ -45,6 +45,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _savedRetention = settings.RetentionDays;
         RetentionText = settings.RetentionDays.ToString(CultureInfo.CurrentCulture);
         SelectedTerminal = settings.TerminalPreference;
+        SelectedTheme = settings.Theme;
     }
 
     /// <summary>Raised when the window should close (after saving or before a repair).</summary>
@@ -58,6 +59,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(UseWindowsTerminal))]
     [NotifyPropertyChangedFor(nameof(UseEmbedded))]
     public partial TerminalPreference SelectedTerminal { get; set; }
+
+    [ObservableProperty]
+    public partial ThemePreference SelectedTheme { get; set; }
 
     public bool UseConsole
     {
@@ -125,6 +129,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             {
                 RetentionDays = days,
                 TerminalPreference = SelectedTerminal,
+                Theme = SelectedTheme,
             });
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
